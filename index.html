@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest | Online Book Library</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            <span>BookNest</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#books">Browse Books</a>
+            <a href="#my-library">My Library</a>
+        </nav>
+
+        <div class="nav-right">
+            <button class="library-btn" onclick="showLibrary()">
+                <i class="fa-solid fa-bookmark"></i> My Library
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">YOUR DIGITAL READING SPACE</span>
+            <h1>Discover your next<br><span>favorite book.</span></h1>
+            <p>Explore stories, knowledge and imagination.<br>
+               Your next great read is waiting for you.</p>
+
+            <a href="#books" class="hero-btn">
+                Explore Books <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"
+                 alt="Beautiful library">
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat-card">
+            <i class="fa-solid fa-book"></i>
+            <div>
+                <h2 id="total-books">0</h2>
+                <p>Books Available</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-bookmark"></i>
+            <div>
+                <h2 id="saved-books">0</h2>
+                <p>Saved Books</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-check-circle"></i>
+            <div>
+                <h2 id="read-books">0</h2>
+                <p>Books Completed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK SECTION -->
+    <section class="books-section" id="books">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-label">EXPLORE COLLECTION</span>
+                <h2>Browse Books</h2>
+                <p>Find books that inspire, teach and entertain.</p>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-area">
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="search-input"
+                       placeholder="Search by book title or author...">
+            </div>
+
+            <select id="category-filter">
+                <option value="All">All Categories</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Technology">Technology</option>
+                <option value="Science">Science</option>
+                <option value="Biography">Biography</option>
+                <option value="Fantasy">Fantasy</option>
+            </select>
+        </div>
+
+        <!-- FILTER BUTTONS -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All Books</button>
+            <button class="filter-btn" data-filter="saved">My Library</button>
+            <button class="filter-btn" data-filter="read">Completed</button>
+            <button class="filter-btn" data-filter="unread">Want to Read</button>
+        </div>
+
+        <!-- BOOK GRID -->
+        <div class="book-grid" id="book-grid">
+            <!-- Books will be generated using JavaScript -->
+        </div>
+
+        <div class="empty-state" id="empty-state">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>No books found</h3>
+            <p>Try changing your search or filter.</p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fa-solid fa-book-open"></i> BookNest
+        </div>
+        <p>A little reading goes a long way.</p>
+        <p class="copyright">
+            &copy; 2026 BookNest | Online Book Library
+        </p>
+    </footer>
+
+    <!-- BOOK DETAILS MODAL -->
+    <div class="modal-overlay" id="book-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
